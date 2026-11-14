@@ -14,13 +14,13 @@ The project covers data inspection, preprocessing, model training and evaluation
   Source: UCI Machine learning repository.
   Dataset: https://archive.ics.uci.edu/dataset/372/htru2
 
-  The dataset contains 17,898 observations and eight numerical input features. These decsribe the mean, standard deviation, skewness and kurtosis of the pulse profile and the DM-SNR curve.
+  The dataset contains 17,898 observations and eight numerical input features. These describe the mean, standard deviation, skewness and kurtosis of the pulse profile and the DM-SNR curve.
 
   Class Distribution:
-  - Pulsar: 16,529 observations
-  - Non-Pulsar: 1,639 observations
+  - Non Pulsar (0): 16,5259 observations
+  - Pulsar (1): 1,639 observations
 
-    License: Creative commons attrivution 4.0 international (CC BY 4.0).
+    License: Creative commons attribution 4.0 international (CC BY 4.0).
 
     Citation:
 Lyon, R. (2015). HTRU2 [Dataset]. UCI Machine Learning Repository.
@@ -28,9 +28,9 @@ https://doi.org/10.24432/C5DK6R
 
 
 ## Setup
-Python version: Python 3.14.0
+Python version: Python 3.12.0
 
-Download the repository and open a terminal in its main folder, create an active a virtual environment using powershell.
+Download the repository and open a terminal in its main folder, create an activate a virtual environment using powershell.
 
 ```powershell
 python -m venv .venv
@@ -43,9 +43,11 @@ Install the required packages:
 python -m pip install -r requirements.txt
 ```
 
-## Download data
+## Dataset file
+The notebook expects `data/HTRU_2.csv`. If the file is missing, download the [UCI ZIP](https://archive.ics.uci.edu/static/public/372/htru2.zip) and extract `HTRU_2.csv` into a folder named `data` beside `Pulsar.ipynb`. Use the CSV from the ZIP as provided.
 
-Open the UCI dataset link above, download the dataset, create a folder named 'data' beside the notebook, place 'HRTU_2' inside the folder
+## Project Repository
+https://github.com/conorlong2002/MLPROJECT
 
 ## Running the notebook
 
@@ -59,14 +61,9 @@ Open 'Pulsar.ipynb', select the project environment as the kernel and run all ce
 
 ## Evaluation
 
-The dataset is split into 80% training data and 20% test data.
-Stratification maintains roughly the same class proportions in both sets, and 'random_state=42' allows for the split to be reproducible.
+The notebook uses a stratified 80/20 train/test split with random_state=42. The majority class dummy baseline, logistic regression and random forest are compared using the same five stratified folds from the training partition. Logistic Regression scales features inside its training pipeline. The table reports mean and standard deviation across the folds for accuracy, precision, recall and F1. Pulsar class F1 is the main comparison metric because the classes are imbalanced. Neither learned model was tuned. The held out test set was used for a seperate logistic regression analysis.
 
-Scaling is fitted only on the training data via a pipeline.
-A most frequent dummy classifier is used to provide a baseline.
-
-Because the classes are imbalanced, recall and F1 are used alongside accuracy. The test set is reserved for evaluation and not used to tune model settings.
-
-
+## Assistance declaration
+I used ChatGPT to format and clean up my README and requirements file.
 
     
