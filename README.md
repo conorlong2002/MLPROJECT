@@ -1,6 +1,6 @@
-# Pulsar Classification CT4101 Machine learning project
+# Pulsar Classification Project
 
-## Project overview
+## Project Overview
 
 This project is intended to investigate if machine learning can differentiate pulsars from non pulsar candidates using eight numerical features from the HTRU2 dataset.
 
@@ -91,5 +91,3 @@ All 19 code cells ran from a fresh in-process Jupyter kernel on CPython 3.12.14 
 
 The threshold and tuning tables also show precision, recall and error counts. At their inner-selected cutoffs, both models detected 1,091 pulsars and both missed 170. Logistic regression flagged 1,208 candidates with 94 false alarms. Random forest flagged 1,221 with 103 false alarms.
 
-## Assistance declaration
-I used ChatGPT to help edit the README and requirements, implement and check the notebook experiments, and revise the results and limitations. See the portfolio assistance declaration for details.
